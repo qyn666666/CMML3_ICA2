@@ -1,0 +1,16 @@
+# Minimal env for running MOFA+ GPU on a CUDA 12.x cloud server.
+# IMPORTANT: this pin set assumes Python 3.10 or 3.11. scipy 1.12 has no
+# cp312/cp313 wheel and pip would fall back to source-build (which needs an
+# OpenBLAS dev headers). On a fresh cloud image the safest setup is:
+#
+#   conda create -y -n mofa python=3.10
+#   conda activate mofa
+#   pip install -r requirements_cloud.txt
+#
+# Stay on numpy<2 because mofapy2 0.7.x is not yet numpy-2 clean on all paths.
+numpy<2
+scipy<1.13
+mofapy2==0.7.4
+# CuPy: cuda12 build matches CUDA 12.x drivers. cupy 13.x supports numpy<2.
+cupy-cuda12x==13.3.0
+h5py

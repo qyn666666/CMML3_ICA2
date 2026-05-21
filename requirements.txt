@@ -1,0 +1,54 @@
+# CMML3 MiniProject 2: MultiVI multi-omics integration
+# Python >= 3.10 required. Tested on 3.10.10 + CUDA 12.5.
+# Install order matters because scvi-tools pulls in compatible torch.
+
+# Core single-cell stack
+numpy>=1.23,<2.0
+pandas>=1.5,<2.3
+# scipy<1.13 keeps jax 0.4.20's scipy.linalg.tril import working.
+scipy>=1.10,<1.13
+scikit-learn>=1.3,<1.6
+anndata>=0.10
+scanpy>=1.10
+mudata>=0.3
+muon>=0.1.6
+
+# Deep generative models
+torch>=2.1
+# Pin the 2023 jax/flax/orbax/numpyro quartet:
+# - orbax-checkpoint 0.4.8 has short package paths (newer versions exceed Windows MAX_PATH).
+# - flax 0.7.5 calls jax_config.define_bool_state, only present in jax<0.5.
+# - numpyro 0.13.2 is the last release that supports jax 0.4.20.
+jax==0.4.20
+jaxlib==0.4.20
+orbax-checkpoint==0.4.8
+flax==0.7.5
+numpyro==0.13.2
+scvi-tools==1.1.6.post2
+
+# Matrix factorization
+mofapy2>=0.7.0
+
+# Multi-modal deep model (compared with MultiVI)
+# Cobolt is GitHub-only; installed via VCS direct.
+cobolt @ git+https://github.com/boyinggong/cobolt.git
+
+# Benchmarking
+scib>=1.1.5
+
+# Peak-gene linkage: we use hardcoded TSS coordinates for the target lineage TF
+# instead of pyranges/GTF parsing, since pyranges' Cython deps need MSVC on Windows.
+
+# TF activity inference (proxy for motif enrichment)
+decoupler>=1.6
+omnipath>=1.0
+
+# Plotting
+matplotlib>=3.7
+seaborn>=0.13
+
+# Notebook + utilities
+jupyterlab>=4.0
+ipykernel>=6.25
+tqdm>=4.66
+pyyaml>=6.0
